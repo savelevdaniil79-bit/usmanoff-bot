@@ -1,0 +1,16 @@
+[build]
+  publish = "."
+
+# Правильная обработка статических файлов портфолио
+[[redirects]]
+  from = "/portfolio/*"
+  to = "/portfolio/:splat"
+  status = 200
+  force = false
+
+# Fallback для SPA (только если файл не найден)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+

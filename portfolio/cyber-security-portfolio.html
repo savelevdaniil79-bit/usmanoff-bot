@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SecureNet Solutions — Кибербезопасность</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a1a;
+            --tertiary: #252525;
+            --accent: #ffffff;
+            --accent-glow: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --text-light: #666666;
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: rgba(0, 0, 0, 0.3);
+            --shadow-hover: rgba(255, 255, 255, 0.1);
+            --gradient-1: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+            --gradient-2: linear-gradient(135deg, #1a1a1a 0%, #252525 100%);
+            --glow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+            background: var(--gradient-1);
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .security-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--secondary);
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .service-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .service-desc {
+            color: var(--text-secondary);
+        }
+
+        .cta {
+            text-align: center;
+            padding: 80px 0;
+            background: var(--gradient-2);
+        }
+
+        .cta-button {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .back-to-bot {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            padding: 12px 24px;
+            background: var(--gradient-2);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 13px;
+            color: var(--text-primary);
+            z-index: 1001;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .back-to-bot:hover {
+            background: var(--gradient-1);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(255, 255, 255, 0.1);
+        }
+
+        .back-to-bot::before {
+            content: '←';
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <a href="#" onclick="window.location.href='../index.html#portfolio';" class="back-to-bot">Вернуться к портфолио</a>
+    <div class="container">
+        <div class="hero">
+            <h1 class="hero-title">SecureNet Solutions</h1>
+            <p class="hero-desc">Комплексная защита корпоративной сети с аудитом безопасности и мониторингом угроз.</p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Услуги по кибербезопасности</h2>
+            <div class="security-services">
+                <div class="service-card">
+                    <div class="service-title">Аудит безопасности</div>
+                    <div class="service-desc">Полный анализ систем на наличие уязвимостей и рисков.</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-title">Защита от угроз</div>
+                    <div class="service-desc">Внедрение систем защиты от кибератак и вредоносного ПО.</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-title">Мониторинг</div>
+                    <div class="service-desc">Круглосуточный мониторинг сети и реагирование на инциденты.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta">
+            <a href="https://t.me/UsmanoffCode" class="cta-button">Заказать аудит безопасности</a>
+        </div>
+    </div>
+</body>
+</html>

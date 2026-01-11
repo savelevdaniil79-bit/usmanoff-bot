@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Usmanoff Code — Профессиональная разработка сайтов и ботов</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #1a1a1a;
+            --tertiary: #252525;
+            --accent: #ffffff;
+            --accent-glow: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --text-light: #666666;
+            --border: rgba(255, 255, 255, 0.1);
+            --shadow: rgba(0, 0, 0, 0.3);
+            --shadow-hover: rgba(255, 255, 255, 0.1);
+            --gradient-1: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+            --gradient-2: linear-gradient(135deg, #1a1a1a 0%, #252525 100%);
+            --glow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        :root[data-theme="light"] {
+            --primary: #ffffff;
+            --secondary: #f5f5f5;
+            --tertiary: #e8e8e8;
+            --accent: #0a0a0a;
+            --accent-glow: rgba(0, 0, 0, 0.1);
+            --text-primary: #0a0a0a;
+            --text-secondary: #4a4a4a;
+            --text-light: #8a8a8a;
+            --border: rgba(0, 0, 0, 0.1);
+            --shadow: rgba(0, 0, 0, 0.1);
+            --shadow-hover: rgba(0, 0, 0, 0.15);
+            --gradient-1: linear-gradient(135deg, #ffffff 0%, #f5f5f5 50%, #ffffff 100%);
+            --gradient-2: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            --glow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            position: relative;
+        }
+
+        /* Animated Particles Background */
+        .particles-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float-particle 20s infinite linear;
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+        }
+
+        :root[data-theme="light"] .particle {
+            background: rgba(0, 0, 0, 0.3);
+            box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Glowing Orbs */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+            animation: orb-float 20s ease-in-out infinite;
+        }
+
+        .glow-orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+            top: -250px;
+            left: -250px;
+        }
+
+        .glow-orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+            bottom: -200px;
+            right: -200px;
+            animation-delay: -10s;
+        }
+
+        :root[data-theme="light"] .glow-orb-1 {
+            background: radial-gradient(circle, rgba(0, 0, 0, 0.1) 0%, transparent 70%);
+        }
+
+        :root[data-theme="light"] .glow-orb-2 {
+            background: radial-gradient(circle, rgba(0, 0, 0, 0.08) 0%, transparent 70%);
+        }
+
+        @keyframes orb-float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(100px, 100px) scale(1.2);
+            }
+        }
+
+        /* Grid Pattern Overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        :root[data-theme="light"] .grid-overlay {
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--gradient-1);
+            color: var(--accent);
+            padding: 140px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+
+        :root[data-theme="light"] .hero::before {
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 0, 0, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 0, 0, 0.03) 0%, transparent 50%);
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 300;
+            margin-bottom: 32px;
+            letter-spacing: -3px;
+            line-height: 1.1;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.2s forwards;
+            text-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+            position: relative;
+            color: var(--accent);
+        }
+
+        :root[data-theme="light"] .hero h1 {
+            text-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            animation: line-expand 1.5s ease-out 1s forwards;
+            opacity: 0;
+        }
+
+        :root[data-theme="light"] .hero h1::after {
+            background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.5), transparent);
+        }
+
+        @keyframes line-expand {
+            from {
+                width: 0;
+                opacity: 0;
+            }
+            to {
+                width: 200px;
+                opacity: 1;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+            font-weight: 400;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.4s forwards;
+        }
+
+        :root[data-theme="light"] .hero-subtitle {
+            color: rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-tagline {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 500;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+        }
+
+        :root[data-theme="light"] .hero-tagline {
+            color: rgba(0, 0, 0, 0.5);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.8s forwards;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        :root[data-theme="light"] .status-badge {
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color: rgba(0, 0, 0, 0.9);
+            background: rgba(0, 0, 0, 0.05);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-badge:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+        }
+
+        :root[data-theme="light"] .status-badge:hover {
+            background: rgba(0, 0, 0, 0.1);
+            border-color: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .status-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse-dot 2s ease-in-out infinite;
+            box-shadow: 0 0 10px #4ade80;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { 
+                opacity: 1; 
+                transform: scale(1);
+                box-shadow: 0 0 10px #4ade80;
+            }
+            50% { 
+                opacity: 0.7; 
+                transform: scale(1.3);
+                box-shadow: 0 0 20px #4ade80;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Content */
+        .content {
+            padding: 120px 40px;
+            background: var(--primary);
+            position: relative;
+        }
+
+        .section {
+            margin-bottom: 140px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 42px;
+            font-weight: 300;
+            color: var(--text-primary);
+            margin-bottom: 80px;
+            text-align: center;
+            letter-spacing: -2px;
+            position: relative;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        :root[data-theme="light"] .section-title {
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+        }
+
+        :root[data-theme="light"] .section-title::after {
+            background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.3), transparent);
+        }
+
+        /* Philosophy Card */
+        .philosophy-card {
+            background: var(--gradient-2);
+            border: 1px solid var(--border);
+            padding: 70px;
+            margin-bottom: 80px;
+            border-radius: 4px;
+            box-shadow: 0 4px 20px var(--shadow), inset 0 0 40px rgba(255, 255, 255, 0.02);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .philosophy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.8s ease;
+        }
+
+        .philosophy-card:hover::before {
+            left: 100%;
+        }
+
+        .philosophy-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.8s ease;
+        }
+
+        .philosophy-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .philosophy-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px var(--shadow), 0 0 60px rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .philosophy-title {
+            font-size: 28px;
+            color: var(--text-primary);
+            margin-bottom: 32px;
+            font-weight: 400;
+            letter-spacing: -1px;
+        }
+
+        .philosophy-text {
+            color: var(--text-secondary);
+            font-size: 17px;
+            line-height: 1.9;
+            font-weight: 400;
+        }
+
+        /* Hosting Help */
+        .hosting-card {
+            background: var(--gradient-2);
+            border: 1px solid var(--border);
+            padding: 70px;
+            margin-bottom: 80px;
+            border-radius: 4px;
+            box-shadow: 0 4px 20px var(--shadow), inset 0 0 40px rgba(255, 255, 255, 0.02);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hosting-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px var(--shadow), 0 0 60px rgba(255, 255, 255, 0.05);
+        }
+
+        .hosting-title {
+            font-size: 28px;
+            color: var(--text-primary);
+            margin-bottom: 32px;
+            font-weight: 400;
+            letter-spacing: -1px;
+        }
+
+        .hosting-text {
+            color: var(--text-secondary);
+            font-size: 17px;
+            margin-bottom: 32px;
+            font-weight: 400;
+        }
+
+        .hosting-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .hosting-list li {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+            font-weight: 400;
+            transition: all 0.3s ease;
+        }
+
+        .hosting-list li:hover {
+            color: var(--text-primary);
+            transform: translateX(8px);
+        }
+
+        .hosting-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--text-primary);
+            font-weight: 300;
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .hosting-list li:hover::before {
+            transform: translateX(8px);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .feature-card {
+            background: var(--gradient-2);
+            border: 1px solid var(--border);
+            padding: 50px;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 4px;
+            box-shadow: 0 4px 20px var(--shadow), inset 0 0 40px rgba(255, 255, 255, 0.02);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 16px 50px var(--shadow), 0 0 80px rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-title {
+            font-size: 20px;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-desc {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.8;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+
+        .pricing-card {
+            background: var(--gradient-2);
+            border: 1px solid var(--border);
+            padding: 60px;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 4px;
+            box-shadow: 0 4px 20px var(--shadow), inset 0 0 40px rgba(255, 255, 255, 0.02);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .pricing-card:hover::before {
+            opacity: 1;
+        }
+
+        .pricing-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.8s ease;
+        }
+
+        .pricing-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 60px var(--shadow), 0 0 100px rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .pricing-name {
+            font-size: 24px;
+            color: var(--text-primary);
+            margin-bottom: 40px;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+        }
+
+        .pricing-price {
+            font-size: 64px;
+            font-weight: 300;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            line-height: 1;
+            letter-spacing: -4px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .pricing-price-sub {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 50px;
+            font-weight: 400;
+        }
+
+        .pricing-includes {
+            border-top: 1px solid var(--border);
+            padding-top: 50px;
+            margin-top: 50px;
+        }
+
+        .includes-title {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .includes-list {
+            list-style: none;
+        }
+
+        .includes-list li {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+            font-weight: 400;
+            transition: all 0.3s ease;
+        }
+
+        .includes-list li:hover {
+            color: var(--text-primary);
+            transform: translateX(8px);
+        }
+
+        .includes-list li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--text-primary);
+            font-weight: 300;
+            font-size: 18px;
+        }
+
+        /* FAQ */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .faq-item {
+            background: var(--gradient-2);
+            border: 1px solid var(--border);
+            padding: 50px;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 4px;
+            box-shadow: 0 4px 20px var(--shadow), inset 0 0 40px rgba(255, 255, 255, 0.02);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .faq-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transform: scaleY(0);
+            transform-origin: top;
+            transition: transform 0.6s ease;
+        }
+
+        .faq-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .faq-item:hover {
+            transform: translateX(12px);
+            box-shadow: 0 8px 30px var(--shadow), 0 0 60px rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .faq-question {
+            font-size: 20px;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+        }
+
+        .faq-answer {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.8;
+            font-weight: 400;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: var(--gradient-1);
+            color: var(--accent);
+            padding: 120px 60px;
+            text-align: center;
+            margin-top: 140px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+
+        :root[data-theme="light"] .cta-section::before {
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(0, 0, 0, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(0, 0, 0, 0.03) 0%, transparent 50%);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-title {
+            font-size: 56px;
+            color: var(--accent);
+            margin-bottom: 32px;
+            font-weight: 300;
+            letter-spacing: -3px;
+            text-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+        }
+
+        :root[data-theme="light"] .cta-title {
+            text-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-text {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 18px;
+            margin-bottom: 60px;
+            line-height: 1.9;
+            font-weight: 400;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        :root[data-theme="light"] .cta-text {
+            color: rgba(0, 0, 0, 0.7);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 20px 50px;
+            border: 2px solid var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: var(--primary);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+            z-index: 0;
+        }
+
+        .cta-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        .cta-button:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button-secondary {
+            display: inline-block;
+            background: transparent;
+            color: var(--accent);
+            padding: 20px 50px;
+            border: 2px solid var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-button-secondary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: var(--accent);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+            z-index: 0;
+        }
+
+        .cta-button-secondary span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-button-secondary:hover {
+            color: var(--primary);
+            border-color: var(--accent);
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .cta-button-secondary:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        /* Portfolio Section */
+        .portfolio-section {
+            margin-bottom: 140px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .portfolio-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .portfolio-card {
+            background: var(--gradient-2);
+            border: 1px solid var(--border);
+            padding: 50px;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 4px;
+            box-shadow: 0 4px 20px var(--shadow), inset 0 0 40px rgba(255, 255, 255, 0.02);
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .portfolio-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .portfolio-card:hover::before {
+            opacity: 1;
+        }
+
+        .portfolio-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.8s ease;
+        }
+
+        .portfolio-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 60px var(--shadow), 0 0 100px rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .portfolio-title {
+            font-size: 24px;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .portfolio-desc {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.8;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        :root[data-theme="light"] .scroll-indicator {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .scroll-indicator::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            width: 0%;
+            transition: width 0.1s ease;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        :root[data-theme="light"] .scroll-indicator::after {
+            background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.8), transparent);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-2);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(180deg);
+            box-shadow: 0 6px 30px var(--shadow-hover);
+            border-color: var(--accent);
+        }
+
+        .theme-toggle::before {
+            content: '🌙';
+            font-size: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        :root[data-theme="light"] .theme-toggle::before {
+            content: '☀️';
+        }
+
+        @media (max-width: 768px) {
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                width: 45px;
+                height: 45px;
+            }
+
+            .theme-toggle::before {
+                font-size: 20px;
+            }
+        }
+
+        /* 3D Tilt Effect */
+        .tilt-3d {
+            transition: transform 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 100px 30px;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .content {
+                padding: 80px 30px;
+            }
+
+            .section {
+                margin-bottom: 100px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .features-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .philosophy-card,
+            .hosting-card {
+                padding: 50px 40px;
+            }
+
+            .cta-section {
+                padding: 80px 40px;
+            }
+
+            .cta-title {
+                font-size: 40px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-button,
+            .cta-button-secondary {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .pricing-price {
+                font-size: 48px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему"></button>
+    <div class="particles-bg" id="particlesBg"></div>
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="grid-overlay"></div>
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+
+    <div class="container">
+        <!-- Hero -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Usmanoff Code</h1>
+                <div class="hero-subtitle">Профессиональная разработка сайтов и Telegram ботов</div>
+                <div class="hero-tagline">Чистый код • Надежность • Полный цикл</div>
+                <div class="status-badge">На связи 24/7</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Philosophy -->
+            <div class="section" id="philosophy">
+                <div class="philosophy-card">
+                    <div class="philosophy-title">Наш подход</div>
+                    <div class="philosophy-text">
+                        Мы создаем не просто сайты и ботов — мы строим надежные инструменты для вашего бизнеса. 
+                        Каждая строка кода написана вручную, каждая деталь продумана. Без нейросетей, 
+                        без конструкторов — только профессионализм и ответственность за результат.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hosting Help -->
+            <div class="section" id="hosting">
+                <div class="hosting-card">
+                    <div class="hosting-title">Помощь с хостингом и доменом</div>
+                    <div class="hosting-text">
+                        Я всегда на связи и готов помочь:
+                    </div>
+                    <ul class="hosting-list">
+                        <li>Подобрать оптимальный хостинг под ваши задачи</li>
+                        <li>Найти лучшие цены на рынке</li>
+                        <li>Помочь с регистрацией и настройкой домена</li>
+                        <li>Настроить всё под ключ</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="section" id="features">
+                <h2 class="section-title">Почему выбирают нас</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-title">Чистый код</div>
+                        <div class="feature-desc">Ручная разработка без лишних зависимостей. Оптимизированный и поддерживаемый код.</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-title">Быстрый запуск</div>
+                        <div class="feature-desc">Полный цикл от идеи до запуска. Разработка, хостинг, домен — всё включено.</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-title">Надежность</div>
+                        <div class="feature-desc">Стабильная работа, безопасность, поддержка после запуска. Ваш проект в надежных руках.</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-title">Поддержка 24/7</div>
+                        <div class="feature-desc">Всегда на связи. Помогу с любыми вопросами, консультациями и технической поддержкой.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing -->
+            <div class="section" id="pricing">
+                <h2 class="section-title">Тарифы и цены</h2>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <div class="pricing-name">Telegram бот</div>
+                        <div class="pricing-price">50$</div>
+                        <div class="pricing-price-sub">650 000 сум</div>
+                        <div class="pricing-includes">
+                            <div class="includes-title">Всё включено</div>
+                            <ul class="includes-list">
+                                <li>Профессиональная разработка</li>
+                                <li>Настройка и деплой</li>
+                                <li>Интеграция с API</li>
+                                <li>Тестирование и оптимизация</li>
+                                <li>Техническая поддержка</li>
+                                <li>Документация</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="pricing-name">Лендинг</div>
+                        <div class="pricing-price">95$</div>
+                        <div class="pricing-price-sub">1 250 000 сум</div>
+                        <div class="pricing-includes">
+                            <div class="includes-title">Всё включено</div>
+                            <ul class="includes-list">
+                                <li>Профессиональная разработка</li>
+                                <li>Настройка хостинга</li>
+                                <li>Регистрация и настройка домена</li>
+                                <li>Загрузка на сервер</li>
+                                <li>Тестирование и оптимизация</li>
+                                <li>Техническая поддержка</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="pricing-card">
+                        <div class="pricing-name">Многостраничный сайт</div>
+                        <div class="pricing-price">180$</div>
+                        <div class="pricing-price-sub">2 350 000 сум</div>
+                        <div class="pricing-includes">
+                            <div class="includes-title">Всё включено</div>
+                            <ul class="includes-list">
+                                <li>Профессиональная разработка</li>
+                                <li>Настройка хостинга</li>
+                                <li>Регистрация и настройка домена</li>
+                                <li>Загрузка на сервер</li>
+                                <li>Тестирование и оптимизация</li>
+                                <li>Техническая поддержка</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ -->
+            <div class="section" id="faq">
+                <h2 class="section-title">Часто задаваемые вопросы</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question">Нужно ли доплачивать за хостинг и домен?</div>
+                        <div class="faq-answer">Нет, всё уже включено в стоимость. Хостинг и домен входят в цену, доплачивать не нужно.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Вы используете конструкторы или нейросети?</div>
+                        <div class="faq-answer">Нет, только ручная разработка и чистый код. Мы не используем конструкторы и нейросети для генерации сайтов.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Поможете с выбором хостинга и домена?</div>
+                        <div class="faq-answer">Конечно! Я на связи 24/7 и помогу выбрать оптимальный вариант, найти лучшие цены и настроить всё под ключ.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Какая поддержка входит в стоимость?</div>
+                        <div class="faq-answer">Техническая поддержка после запуска, консультации, помощь с обновлениями. Я всегда доступен для связи.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Сколько времени занимает разработка?</div>
+                        <div class="faq-answer">Telegram бот: 2-3 дня. Лендинг: 3-5 дней. Многостраничный сайт: 7-10 дней. Сроки могут варьироваться в зависимости от сложности проекта.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio -->
+            <div class="portfolio-section section" id="portfolio">
+                <h2 class="section-title">Портфолио</h2>
+                <div class="portfolio-grid">
+                    <a href="/portfolio/business-landing.html" class="portfolio-card" data-portfolio="business-landing">
+                        <div class="portfolio-title">BusinessPro</div>
+                        <div class="portfolio-desc">Современный бизнес-лендинг с минималистичным дизайном и премиум-эффектами.</div>
+                    </a>
+                    <a href="/portfolio/freelancer-portfolio.html" class="portfolio-card" data-portfolio="freelancer-portfolio">
+                        <div class="portfolio-title">Beka Designer</div>
+                        <div class="portfolio-desc">Элегантное портфолио для дизайнера с фокусом на визуальную презентацию работ.</div>
+                    </a>
+                    <a href="/portfolio/services-site.html" class="portfolio-card" data-portfolio="services-site">
+                        <div class="portfolio-title">TechServices</div>
+                        <div class="portfolio-desc">Информативный сайт IT-услуг с акцентом на технологии и профессионализм.</div>
+                    </a>
+                    <a href="/portfolio/ecommerce.html" class="portfolio-card" data-portfolio="ecommerce">
+                        <div class="portfolio-title">LuxuryStore</div>
+                        <div class="portfolio-desc">Премиум интернет-магазин с роскошным дизайном и элегантной подачей товаров.</div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="cta-section">
+                <div class="cta-content">
+                <div class="cta-title">Готовы начать?</div>
+                <div class="cta-text">
+                    Свяжитесь со мной для обсуждения вашего проекта.<br>
+                    Я помогу выбрать оптимальное решение и ответить на все вопросы.
+                </div>
+                    <div class="cta-buttons">
+                        <a href="https://t.me/UsmanoffCode" class="cta-button" id="contactAdmin">
+                            <span>Связаться с разработчиком</span>
+                        </a>
+                        <a href="#portfolio" class="cta-button-secondary">
+                            <span>Портфолио</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme Toggle
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Инициализация темы при загрузке
+        initTheme();
+
+        // Обработчик кнопки переключения темы
+        document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+        // Create floating particles
+        function createParticles() {
+            const particlesBg = document.getElementById('particlesBg');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.width = (Math.random() * 2 + 1) + 'px';
+                particle.style.height = particle.style.width;
+                particlesBg.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // Scroll indicator
+        const scrollIndicator = document.getElementById('scrollIndicator');
+        
+        const updateScrollIndicator = () => {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            scrollIndicator.style.setProperty('--scroll-width', scrollPercent + '%');
+            const style = document.createElement('style');
+            style.textContent = `.scroll-indicator::after { width: ${scrollPercent}% !important; }`;
+            if (document.head.querySelector('style[data-scroll]')) {
+                document.head.querySelector('style[data-scroll]').remove();
+            }
+            style.setAttribute('data-scroll', 'true');
+            document.head.appendChild(style);
+        };
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section, .portfolio-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // 3D Tilt Effect
+        document.querySelectorAll('.pricing-card, .feature-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-12px) scale(1.02)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // Scroll event
+        window.addEventListener('scroll', updateScrollIndicator);
+        updateScrollIndicator();
+
+        // Telegram WebApp integration
+        if (window.Telegram && window.Telegram.WebApp) {
+            const tg = window.Telegram.WebApp;
+            tg.ready();
+            tg.expand();
+
+            document.getElementById('contactAdmin').addEventListener('click', function(e) {
+                tg.sendData(JSON.stringify({
+                    action: 'contact_admin',
+                    timestamp: Date.now()
+                }));
+            });
+
+            // Обработка кликов по портфолио - открытие внутри Telegram
+            document.querySelectorAll('.portfolio-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const href = this.getAttribute('href');
+                    if (href) {
+                        // Получаем полный URL
+                        const fullUrl = href.startsWith('http') 
+                            ? href 
+                            : `${window.location.origin}${href}`;
+                        
+                        // Открываем ссылку внутри Telegram через WebApp API
+                        tg.openLink(fullUrl);
+                    }
+                }, true); // Используем capture phase для приоритета
+            });
+        }
+
+        // Smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                hero.style.opacity = 1 - (scrolled / 500);
+            }
+        });
+
+        // Трекинг событий для базы данных
+        function trackEvent(eventType, eventAction, eventData) {
+            // Получаем данные пользователя из Telegram WebApp если доступны
+            let userData = {
+                user_id: null,
+                username: null,
+                first_name: null
+            };
+
+            if (window.Telegram && window.Telegram.WebApp) {
+                const tg = window.Telegram.WebApp;
+                userData = {
+                    user_id: tg.initDataUnsafe?.user?.id || null,
+                    username: tg.initDataUnsafe?.user?.username || null,
+                    first_name: tg.initDataUnsafe?.user?.first_name || null
+                };
+
+                // Отправляем через Telegram WebApp
+                try {
+                    tg.sendData(JSON.stringify({
+                        action: 'track_event',
+                        event_type: eventType,
+                        event_action: eventAction,
+                        event_data: eventData || {},
+                        user_id: userData.user_id,
+                        username: userData.username,
+                        first_name: userData.first_name,
+                        source: 'webapp',
+                        timestamp: new Date().toISOString()
+                    }));
+                } catch (e) {
+                    console.log('Трекинг через Telegram WebApp:', e);
+                }
+            } else {
+                // Сохраняем в localStorage для последующей синхронизации
+                try {
+                    let events = JSON.parse(localStorage.getItem('tracked_events') || '[]');
+                    events.push({
+                        event_type: eventType,
+                        event_action: eventAction,
+                        event_data: eventData || {},
+                        source: 'webapp',
+                        timestamp: new Date().toISOString()
+                    });
+                    // Храним максимум 50 событий
+                    if (events.length > 50) events = events.slice(-50);
+                    localStorage.setItem('tracked_events', JSON.stringify(events));
+                } catch (e) {
+                    console.log('Ошибка сохранения в localStorage:', e);
+                }
+            }
+        }
+
+        // Отслеживание всех кликов по ссылкам
+        document.addEventListener('click', function(e) {
+            const target = e.target.closest('a');
+            if (target) {
+                const href = target.getAttribute('href');
+                const text = target.textContent.trim();
+                
+                trackEvent('link_click', href, {
+                    link_text: text,
+                    link_href: href,
+                    is_external: href && (href.startsWith('http') || href.startsWith('//')),
+                    is_portfolio: href && href.includes('portfolio')
+                });
+
+                // Если это ссылка на портфолио, отслеживаем отдельно
+                if (href && href.includes('portfolio')) {
+                    trackEvent('portfolio_view', href.split('/').pop(), {
+                        portfolio_page: href
+                    });
+                }
+            }
+
+            // Отслеживание кликов по кнопкам
+            if (target && target.classList.contains('cta-button')) {
+                trackEvent('button_click', 'cta_contact', {
+                    button_type: 'contact_developer',
+                    button_text: target.textContent.trim()
+                });
+            }
+
+            if (target && target.classList.contains('cta-button-secondary')) {
+                trackEvent('button_click', 'cta_portfolio', {
+                    button_type: 'portfolio_button',
+                    button_text: target.textContent.trim()
+                });
+            }
+
+            // Отслеживание кликов по карточкам портфолио
+            if (target && target.classList.contains('portfolio-card')) {
+                const title = target.querySelector('.portfolio-title')?.textContent || 'Unknown';
+                trackEvent('portfolio_card_click', title, {
+                    portfolio_title: title
+                });
+            }
+        });
+
+        // Отслеживание прокрутки страницы
+        let scrollTracked = {};
+        window.addEventListener('scroll', function() {
+            const scrollPercent = Math.round((window.pageYOffset / (document.documentElement.scrollHeight - window.innerHeight)) * 100);
+            
+            // Отслеживаем каждые 25% прокрутки
+            [25, 50, 75, 100].forEach(threshold => {
+                if (scrollPercent >= threshold && !scrollTracked[threshold]) {
+                    scrollTracked[threshold] = true;
+                    trackEvent('scroll', `scroll_${threshold}%`, {
+                        scroll_percent: threshold
+                    });
+                }
+            });
+        });
+
+        // Отслеживание видимости секций
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const sectionId = entry.target.id || entry.target.className;
+                    trackEvent('section_view', sectionId, {
+                        section_name: sectionId
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.section, .portfolio-section, .cta-section').forEach(section => {
+            sectionObserver.observe(section);
+        });
+
+        // Отслеживание открытия страницы
+        trackEvent('page_view', window.location.pathname, {
+            page_url: window.location.href,
+            referrer: document.referrer || 'direct'
+        });
+
+        // Отслеживание времени на странице
+        let pageStartTime = Date.now();
+        window.addEventListener('beforeunload', function() {
+            const timeSpent = Math.round((Date.now() - pageStartTime) / 1000);
+            trackEvent('page_exit', 'time_spent', {
+                time_seconds: timeSpent
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Netlify redirects для правильной работы портфолио
+/portfolio/* /portfolio/:splat 200
+

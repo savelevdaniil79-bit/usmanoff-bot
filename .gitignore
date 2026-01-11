@@ -1,0 +1,35 @@
+ .venv/
+bot_database.db
+__pycache__/
+.env
+*.pyc
+.vscode/
+# Environment variables
+.env
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+bot_database.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
